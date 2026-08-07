@@ -145,14 +145,18 @@ export default function Home() {
   const [format, setFormat] = useState("200 字內，先給 3 個標題，再給完整內文");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("gpt-school-progress");
-    if (!saved) return;
-    try {
-      const parsed = JSON.parse(saved) as number[];
-      setCompleted(parsed.filter((item) => item >= 1 && item <= lessons.length));
-    } catch {
-      window.localStorage.removeItem("gpt-school-progress");
-    }
+    const timer = window.setTimeout(() => {
+      const saved = window.localStorage.getItem("gpt-school-progress");
+      if (!saved) return;
+      try {
+        const parsed = JSON.parse(saved) as number[];
+        setCompleted(parsed.filter((item) => item >= 1 && item <= lessons.length));
+      } catch {
+        window.localStorage.removeItem("gpt-school-progress");
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
